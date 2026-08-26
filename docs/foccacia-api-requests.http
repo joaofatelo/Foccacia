@@ -1,6 +1,6 @@
 @baseUrl = http://localhost:8080
-@token = 7f8e172c-f148-44d6-b2b8-1ff0ee352aa6
-@favoriteGroup = bdc83d20-c6f6-4633-93e0-7c4ea73aa2bd
+@token = <your_token_here>
+@favoriteGroup = <group_id>
 
 ###
 // 1) Criar utilizador (POST /user)

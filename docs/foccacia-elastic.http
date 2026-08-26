@@ -1,5 +1,5 @@
 @elastic = http://localhost:9200
-@token = 7f8e172c-f148-44d6-b2b8-1ff0ee352aa6
+@token = <your_token_here>
 
 ### verificar o elastic
 GET {{elastic}}
