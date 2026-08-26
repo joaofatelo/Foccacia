@@ -1,0 +1,32 @@
+@elastic = http://localhost:9200
+@token = 7f8e172c-f148-44d6-b2b8-1ff0ee352aa6
+
+### verificar o elastic
+GET {{elastic}}
+
+### apagar índice de utilizadores
+DELETE {{elastic}}/users
+
+### apagar índice de grupos
+DELETE {{elastic}}/groups
+
+### criar índice de utilizadores
+PUT {{elastic}}/users
+
+### criar um utilizador
+POST {{elastic}}/users/_doc/{{token}}
+Content-Type: application/json
+
+{
+    "username": "pitbull",
+    "token": "{{token}}"
+}
+
+### Criar Índice de Grupos
+PUT {{elastic}}/groups
+
+### Listar todos os utilizadores
+GET {{elastic}}/users/_search
+
+### Listar todos os grupos
+GET {{elastic}}/groups/_search

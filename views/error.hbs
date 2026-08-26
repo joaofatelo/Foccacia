@@ -1,0 +1,14 @@
+<div class="alert alert-danger mt-5">
+    <h1 class="alert-heading">Oops! Something went wrong.</h1>
+    <hr>
+    <p><strong>Message:</strong> {{error.message}}</p>
+    {{#if error.code}}
+        <p><strong>Code:</strong> {{error.code}}</p>
+    {{/if}}
+    
+    <details>
+        <summary>Technical Details</summary>
+        <pre>{{json error}}</pre> 
+    </details>
+</div>
+<a href="/" class="btn btn-primary">Go Back Home</a>

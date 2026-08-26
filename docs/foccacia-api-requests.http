@@ -1,0 +1,97 @@
+@baseUrl = http://localhost:8080
+@token = 7f8e172c-f148-44d6-b2b8-1ff0ee352aa6
+@favoriteGroup = bdc83d20-c6f6-4633-93e0-7c4ea73aa2bd
+
+###
+// 1) Criar utilizador (POST /user)
+POST {{baseUrl}}/user
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "Manuel João Vieira"
+}
+
+###
+// 2) Obter competições (GET /competitions)
+GET {{baseUrl}}/competitions
+Accept: application/json
+
+
+###
+// 3) Obter equipas e jogadores de uma competição/época
+
+GET {{baseUrl}}/competitions/PL/teams?season=2024
+Accept: application/json
+
+//favoriteXI
+
+###
+// 4) Criar grupo Favorite XI (POST /favoriteXI)
+POST {{baseUrl}}/favoriteXI
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "My Best XI",
+  "description": "PL 2024/25",
+  "competition": "PL",
+  "season": 2024
+}
+
+
+###
+// 5) Listar todos os grupos (GET /favoriteXI)
+GET {{baseUrl}}/favoriteXI
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+###
+// 6) Obter detalhes de um grupo (GET /favoriteXI/{groupId})
+GET {{baseUrl}}/favoriteXI/{{favoriteGroup}}
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+### 
+// 7) Editar nome/descrição de um grupo (PUT /favoriteXI/{groupId})
+PUT {{baseUrl}}/favoriteXI/{{favoriteGroup}}
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "name": "My New Best XI Name",
+  "description": "Descrição atualizada do grupo"
+}
+
+
+###
+// 8) Adicionar jogador ao grupo (POST /favoriteXI/{groupId}/players)
+POST {{baseUrl}}/favoriteXI/{{favoriteGroup}}/players
+Authorization: Bearer {{token}}
+Content-Type: application/json
+Accept: application/json
+
+{
+  "playerId": 4832,
+  "playerName": "David Raya",
+  "teamId": 57,
+  "teamName": "Arsenal FC"
+}
+
+
+###
+// 9) Remover jogador do grupo (DELETE /favoriteXI/{groupId}/players/{playerId})
+DELETE {{baseUrl}}/favoriteXI/{{favoriteGroup}}/players/4832
+Authorization: Bearer {{token}}
+Accept: application/json
+
+
+###
+// 10) Apagar grupo (DELETE /favoriteXI/{groupId})
+DELETE {{baseUrl}}/favoriteXI/{{favoriteGroup}}
+Authorization: Bearer {{token}}
+Accept: application/json

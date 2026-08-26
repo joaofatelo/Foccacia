@@ -1,0 +1,22 @@
+<h2 class="mb-3">Competições Disponíveis</h2>
+
+{{#if competitions.length}}
+    <table class="table table-striped table-hover shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>Código</th>
+                <th>Nome</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each competitions}}
+                <tr>
+                    <td><strong>{{this.code}}</strong></td>
+                    <td>{{this.name}}</td>
+                </tr>
+            {{/each}}
+        </tbody>
+    </table>
+{{else}}
+    <div class="alert alert-warning">Não há competições disponíveis.</div>
+{{/if}}

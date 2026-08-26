@@ -1,0 +1,26 @@
+<h1>Create New Group</h1>
+
+<form action="/site/groups" method="POST" class="mt-4" style="max-width: 500px;">
+    <div class="mb-3">
+        <label for="name" class="form-label">Group Name:</label>
+        <input type="text" id="name" name="name" class="form-control" required>
+    </div>
+    
+    <div class="mb-3">
+        <label for="description" class="form-label">Description:</label>
+        <input type="text" id="description" name="description" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label for="competition" class="form-label">Competition Code:</label>
+        <input type="text" id="competition" name="competition" class="form-control" placeholder="e.g. PL, PD, SA" required>
+    </div>
+
+    <div class="mb-3">
+        <label for="season" class="form-label">Season:</label>
+        <input type="number" id="season" name="season" class="form-control" value="2025" required>
+    </div>
+    
+    <button type="submit" class="btn btn-success">Create Group</button>
+    <a href="/site/groups" class="btn btn-outline-secondary">Cancel</a>
+</form>

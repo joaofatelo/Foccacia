@@ -1,0 +1,51 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Adicionar Jogador <small class="text-muted d-block fs-6 mt-1">{{group.name}}</small></h2>
+    <a href="/site/groups/{{group.id}}" class="btn btn-outline-secondary btn-sm">Voltar</a>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        
+        {{#unless players.length}}
+            <h5 class="card-title mb-3">Selecione uma equipa:</h5>
+            <div class="row row-cols-2 row-cols-md-4 g-3">
+                {{#each teams}}
+                <div class="col">
+                    <a href="/site/groups/{{../group.id}}/addPlayer?teamId={{this.teamCode}}" 
+                       class="btn btn-outline-dark w-100 text-truncate py-3">
+                        {{this.teamName}}
+                    </a>
+                </div>
+                {{/each}}
+            </div>
+        {{/unless}}
+
+        {{#if players.length}}
+            <div class="d-flex justify-content-between mb-3">
+                <h5 class="m-0">Jogadores do <span class="text-success">{{selectedTeamName}}</span></h5>
+                <a href="/site/groups/{{group.id}}/addPlayer" class="btn btn-sm btn-outline-secondary">Mudar Equipa</a>
+            </div>
+
+            <table class="table table-hover align-middle">
+                <tbody>
+                    {{#each players}}
+                    <tr>
+                        <td class="fw-bold">{{this.name}}</td>
+                        <td><span class="badge bg-secondary">{{this.position}}</span></td>
+                        <td class="text-end">
+                            <form action="/site/groups/{{../group.id}}/players" method="POST">
+                                <input type="hidden" name="playerId" value="{{this.playerId}}">
+                                <input type="hidden" name="playerName" value="{{this.name}}">
+                                <input type="hidden" name="teamId" value="{{../selectedTeamId}}">
+                                <input type="hidden" name="teamName" value="{{../selectedTeamName}}">
+                                <input type="hidden" name="position" value="{{this.position}}">
+                                <button type="submit" class="btn btn-success btn-sm">+ Adicionar</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {{/each}}
+                </tbody>
+            </table>
+        {{/if}}
+    </div>
+</div>

@@ -1,0 +1,35 @@
+{
+  "name": "foccacia",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/foccacia-server.mjs",
+  "scripts": {
+    "start": "node src/foccacia-server.mjs",
+    "test": "mocha test/services-test.mjs",
+    "test:integration": "mocha test/integration-test.mjs",
+    "test:all": "mocha test/*.mjs"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "web-app",
+    "elasticsearch",
+    "passport",
+    "football-api"
+  ],
+  "author": "Afonso San Miguel",
+  "license": "MIT",
+  "description": "FOCCACIA - Football Complete Clubs API and Chelas Internet Application. Web app to build and manage favorite XI groups from real football competitions.",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "express-session": "^1.18.2",
+    "hbs": "^4.2.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0"
+  },
+  "devDependencies": {
+    "chai": "^6.2.1",
+    "mocha": "^11.7.5"
+  }
+}

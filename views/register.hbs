@@ -1,0 +1,30 @@
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <h3 class="mb-3 text-center">Registo de Utilizador</h3>
+
+        {{#if error}}
+            <div class="alert alert-danger">{{error}}</div>
+        {{/if}}
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form action="/register" method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-success">Registar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <div class="text-center mt-3">
+            <a href="/login">Já tens conta? Faz Login.</a>
+        </div>
+    </div>
+</div>
