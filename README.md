@@ -56,8 +56,8 @@ test/                        # unit and integration tests
 ### Installation
 
 ```bash
-git clone https://github.com/AfonsoSanMiguel/foccacia.git
-cd foccacia
+git clone https://github.com/joaofatelo/Foccacia.git
+cd Foccacia
 npm install
 ```
 
